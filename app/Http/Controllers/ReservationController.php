@@ -28,7 +28,7 @@ class ReservationController extends Controller
         $data = $request->validate([
             'room_id' => 'required|exists:rooms,id',
             'starts_at' => 'required|date|after:now',
-            'ends_at' => 'required|date|after:starts_at',
+            'ends_at' => ['required', 'date', 'after:starts_at', 'before_or_equal:'.substr((string) $request->starts_at, 0, 10).' 23:59'],
         ]);
 
         try {

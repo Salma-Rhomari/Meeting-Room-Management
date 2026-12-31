@@ -101,6 +101,3 @@ Then run:
 php artisan test
 ```
 
-## License
-
-MIT, see the LICENSE file.

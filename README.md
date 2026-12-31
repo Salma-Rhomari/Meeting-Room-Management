@@ -101,12 +101,7 @@ Then run:
 php artisan test
 ```
 
-## Possible improvements
 
-- Room editing
-- Interactive calendar view
-- Search for free rooms by date and capacity
-- Confirmation emails
 
 ## Author
 

@@ -101,8 +101,6 @@ Then run:
 php artisan test
 ```
 
+## License
 
-
-## Author
-
-Salma Rhomari
+MIT, see the LICENSE file.

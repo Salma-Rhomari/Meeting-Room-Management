@@ -22,6 +22,8 @@ const mainNavItems: NavItem[] = [
         href: dashboard(),
         icon: LayoutGrid,
     },
+        { title: 'Salles', href: '/rooms' },
+    { title: 'Réservations', href: '/reservations' },
 ];
 
 const footerNavItems: NavItem[] = [

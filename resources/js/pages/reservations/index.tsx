@@ -1,5 +1,6 @@
 import { Head, router, useForm, usePage } from '@inertiajs/react';
 import { CalendarCheck, Clock, User, X } from 'lucide-react';
+import ReservationsCalendar from '@/components/reservations-calendar';
 
 type Room = { id: number; name: string };
 type Reservation = { id: number; user_id: number; starts_at: string; ends_at: string; room: Room; user: { name: string } };
@@ -57,6 +58,10 @@ export default function Reservations({ rooms, reservations }: { rooms: Room[]; r
                     <p className="rounded-lg bg-red-500/10 p-3 text-sm text-red-500 md:col-span-4">{errors.join(' ')}</p>
                 )}
             </form>
+
+            <div className="bg-card rounded-xl border p-4 text-sm">
+                <ReservationsCalendar reservations={reservations} />
+            </div>
 
             {reservations.length === 0 && (
                 <p className="text-muted-foreground rounded-xl border border-dashed p-10 text-center">

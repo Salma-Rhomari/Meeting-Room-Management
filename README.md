@@ -8,11 +8,11 @@ A web application for booking meeting rooms, built with Laravel, React and Postg
 
 ### Dashboard
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](docs/screenshots/dashboard-php.png)
 
 ### Reservations and weekly calendar
 
-![Reservations](docs/screenshots/reservations.png)
+![Reservations](docs/screenshots/res-php.png)
 
 ## Features
 

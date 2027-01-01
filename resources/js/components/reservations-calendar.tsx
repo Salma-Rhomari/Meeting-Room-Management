@@ -24,7 +24,11 @@ const colors = {
     '--fc-button-active-border-color': '#0f766e',
 } as CSSProperties;
 
-export default function ReservationsCalendar({ reservations }: { reservations: Reservation[] }) {
+export default function ReservationsCalendar({
+    reservations,
+}: {
+    reservations: Reservation[];
+}) {
     return (
         <div style={colors}>
             <FullCalendar

@@ -5,13 +5,15 @@ namespace App\Http\Controllers;
 use App\Models\Reservation;
 use App\Models\Room;
 use Illuminate\Database\QueryException;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class ReservationController extends Controller
 {
-    public function index()
+    public function index(): Response
     {
         return Inertia::render('reservations/index', [
             'rooms' => Room::orderBy('name')->get(),
@@ -23,7 +25,7 @@ class ReservationController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'room_id' => 'required|exists:rooms,id',
@@ -43,7 +45,7 @@ class ReservationController extends Controller
         return back();
     }
 
-    public function cancel(Request $request, Reservation $reservation)
+    public function cancel(Request $request, Reservation $reservation): RedirectResponse
     {
         abort_unless($reservation->user_id === $request->user()->id || $request->user()->role === 'admin', 403);
 

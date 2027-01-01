@@ -14,13 +14,13 @@ A web application for booking meeting rooms, built with Laravel, React and Postg
 
 ## Tech stack
 
-| Layer | Technology |
-|---|---|
-| Backend | PHP, Laravel |
+| Layer    | Technology                                  |
+| -------- | ------------------------------------------- |
+| Backend  | PHP, Laravel                                |
 | Frontend | React, TypeScript, Inertia.js, Tailwind CSS |
-| Database | PostgreSQL |
-| Testing | Pest |
-| Tools | Laravel Herd, VS Code, Git, GitHub |
+| Database | PostgreSQL                                  |
+| Testing  | Pest                                        |
+| Tools    | Laravel Herd, VS Code, Git, GitHub          |
 
 ## Conflict prevention
 
@@ -100,4 +100,3 @@ Then run:
 ```bash
 php artisan test
 ```
-

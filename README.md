@@ -1,6 +1,18 @@
 # RoomBook: Meeting Room Management
 
+![CI](https://github.com/Salma-Rhomari/Meeting-Room-Management/actions/workflows/tests.yml/badge.svg)
+
 A web application for booking meeting rooms, built with Laravel, React and PostgreSQL.
+
+## Screenshots
+
+### Dashboard
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Reservations and weekly calendar
+
+![Reservations](docs/screenshots/reservations.png)
 
 ## Features
 
@@ -10,17 +22,18 @@ A web application for booking meeting rooms, built with Laravel, React and Postg
 - Booking and cancellation: employees cancel their own bookings, admins can cancel any
 - A booking must start in the future and end after it starts, on the same day
 - Double booking is blocked at database level
+- Weekly calendar of upcoming reservations
 - Dashboard with the most booked rooms and peak hours
 
 ## Tech stack
 
-| Layer    | Technology                                  |
-| -------- | ------------------------------------------- |
-| Backend  | PHP, Laravel                                |
-| Frontend | React, TypeScript, Inertia.js, Tailwind CSS |
-| Database | PostgreSQL                                  |
-| Testing  | Pest                                        |
-| Tools    | Laravel Herd, VS Code, Git, GitHub          |
+| Layer    | Technology                                                |
+| -------- | --------------------------------------------------------- |
+| Backend  | PHP, Laravel                                              |
+| Frontend | React, TypeScript, Inertia.js, Tailwind CSS, FullCalendar |
+| Database | PostgreSQL                                                |
+| Quality  | Pest, PHPStan, Pint, GitHub Actions                       |
+| Tools    | Laravel Herd, VS Code, Git, GitHub                        |
 
 ## Conflict prevention
 
@@ -75,28 +88,4 @@ php artisan migrate
 composer run dev
 ```
 
-Open http://localhost:8000.
-
-## First admin account
-
-Register in the application, then run the following with your email. It verifies the account and makes it an admin:
-
-```bash
-php artisan tinker --execute="App\Models\User::where('email', 'you@example.com')->update(['email_verified_at' => now(), 'role' => 'admin']);"
-```
-
-In local development, emails are not sent. They are written to `storage/logs/laravel.log`.
-
-## Tests
-
-The tests use a separate database. Create it once in pgAdmin or psql:
-
-```sql
-CREATE DATABASE meeting_room_test;
-```
-
-Then run:
-
-```bash
-php artisan test
-```
+Open

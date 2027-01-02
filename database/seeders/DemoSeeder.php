@@ -39,7 +39,7 @@ class DemoSeeder extends Seeder
             $user = User::where('email', $email)->first() ?? User::forceCreate([
                 'name' => $name,
                 'email' => $email,
-                'password' => bcrypt('password'),
+                'password' => bcrypt(config('app.demo_password')),
                 'role' => $i === 0 ? 'admin' : 'employee',
                 'email_verified_at' => now(),
             ]);

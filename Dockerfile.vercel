@@ -1,0 +1,22 @@
+FROM php:8.5-cli
+
+RUN apt-get update && apt-get install -y git unzip libpq-dev \
+    && docker-php-ext-install pdo_pgsql
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY --from=node:22-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:22-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+
+WORKDIR /var/www
+
+COPY composer.json composer.lock ./
+RUN composer install --no-scripts --no-autoloader
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+RUN composer dump-autoload && npm run build
+
+ENV PHP_CLI_SERVER_WORKERS=4
+CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-80} --no-reload"]
